@@ -4,24 +4,7 @@
    [推啊SDK产品介绍](https://yun.duiba.com.cn/tuia/sdk/推啊SDK介绍.pdf) 
 
 # 推啊Android SDK——接入说明文档
-* [1. SDK接入](#1)
-    * [1.1 媒体后台申请应用的appKey和appSecret](#1.1)
-    * [1.2 SDK包导入](#1.2)
-    * [1.3 AndroidManifest配置](#1.3)
-    * [1.4 运行环境配置](#1.4)
-    * [1.5 混淆](#1.5)
-    * [1.6 初始化SDK](#1.6)
-* [2. 加载广告 ](#2)
-    * [2.1 选择合适的广告类型](#2.1)
-        * [2.1.1 开屏广告接入](#2.1.1)   
-        * [2.1.2 横幅广告接入](#2.1.2)  
-        * [2.1.3 浮标广告接入](#2.1.3)  
-        * [2.1.4 插屏广告接入](#2.1.4)  
-        * [2.1.5 应用墙广告接入](#2.1.5)  
-        * [2.1.6 Banner广告接入](#2.1.6)  
-        * [2.1.7 自定义广告接入](#2.1.7)  
-    * [2.2 注意事项,激励类型广告回调处理](#2.2)
-
+[TOC]
 
 # 1.SDK接入
 
@@ -63,8 +46,9 @@
     
 ## 1.3 AndroidManifest配置
 
-### 1.3.1.权限(sdk内部已经处理相关权限问题，如果遇到冲突咨询对应开发即可)
+### 1.3.1.权限
 
+    //(sdk内部已经处理相关权限问题，如果遇到冲突咨询对应开发即可)
     <uses-permission android:name="android.permission.INTERNET"/>
 
 ### 1.3.2.设置meta-data（推啊appkey和appSecret从媒体管理后台获取 咨询运营人员）
@@ -92,6 +76,7 @@
 ## 1.6 初始化SDK
 
 ### 1.6.1.初始化
+
     在自定义的Application 的onCreate方法中，调用以下方法：（详细内容请参考demo中的代码示例）
 
     FoxSDK.init(this);
@@ -100,9 +85,10 @@
 
 ## 2.1 选择合适的广告类型
 
-### 2.1.1 开屏广告接入（开屏广告嵌入代码说明（详见demo代码））
+### 2.1.1 开屏广告接入
+（开屏广告嵌入代码说明（详见demo代码））
 
-#### 2.1.1.1 xml中引入布局文件
+第一步：xml中引入布局文件
 
     <?xml version="1.0" encoding="utf-8"?>
     <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -120,7 +106,7 @@
 
     </RelativeLayout>
 
-#### 2.1.1.2 代码引入示例
+第二步：代码引入示例
 
     public class SplashActivity extends Activity {
 
@@ -191,9 +177,10 @@
     }
     
     
-### 2.1.2横幅广告接入（横幅广告嵌入代码说明（详见demo代码））
+### 2.1.2横幅广告接入
+（横幅广告嵌入代码说明（详见demo代码））
 
-#### 2.1.2.1 xml中引入布局文件
+第一步：xml中引入布局文件
 
     <?xml version="1.0" encoding="utf-8"?>
     <LinearLayout
@@ -217,7 +204,7 @@
     </LinearLayout>
 
     
-#### 2.1.2.2 代码引入示例
+第二步：代码引入示例
 
     public class SbannerActivity extends BaseActivity {
 
@@ -283,9 +270,10 @@
 
 
 
-### 2.1.3 浮标广告接入（浮标广告嵌入代码说明（详见demo代码））
+### 2.1.3 浮标广告接入
+（浮标广告嵌入代码说明（详见demo代码））
 
-#### 2.1.3.1 xml中引入布局文件
+第一步：xml中引入布局文件
 
     <?xml version="1.0" encoding="utf-8"?>
     <FrameLayout
@@ -304,7 +292,7 @@
 
     </FrameLayout>
     
-#### 2.1.3.2 代码引入示例
+第二步：代码引入示例
 
     public class DobberActivity extends BaseActivity {
     private ListView mListView;
@@ -367,9 +355,10 @@
     }
 
     
-### 2.1.4 插屏广告接入（插屏广告嵌入代码说明（详见demo代码））
-    
-#### 2.1.4.1：代码直接引入示例
+### 2.1.4 插屏广告接入
+（插屏广告嵌入代码说明（详见demo代码））
+
+第一步：代码直接引入示例
 
     public class InterstitialActivity extends BaseActivity {
     private FoxTbScreen mTMItAd;
@@ -431,9 +420,10 @@
     }
 
 
-### 2.1.5 应用墙广告接入（应用墙广告嵌入代码说明（详见demo代码））
+### 2.1.5 应用墙广告接入
+（应用墙广告嵌入代码说明（详见demo代码））
 
-#### 2.1.5.1 xml中引入布局文件
+第一步：xml中引入布局文件
 
     <?xml version="1.0" encoding="utf-8"?>
     <LinearLayout
@@ -454,7 +444,7 @@
     </LinearLayout>
 
     
-#### 2.1.5.2 代码引入示例
+第二步：代码引入示例
 
     public class AppWallActivity extends BaseActivity {
     private FoxWallView mOxWallView1;
@@ -518,9 +508,10 @@
 
 
     
-### 2.1.6 Banner广告接入（Banner广告嵌入代码说明（详见demo代码））
+### 2.1.6 Banner广告接入
+（Banner广告嵌入代码说明（详见demo代码））
 
-#### 2.1.6.1 xml中引入布局文件
+第一步：xml中引入布局文件
 
     <?xml version="1.0" encoding="utf-8"?>
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -537,7 +528,7 @@
 
     </LinearLayout>
     
-#### 2.1.6.2 代码引入示例
+第二步：代码引入示例
 
     public class BannerActivity extends BaseActivity {
     private FoxStreamerView mTMBrAdView;
@@ -598,9 +589,10 @@
         }
     }
     
-### 2.1.7 自定义广告接入（自定义广告嵌入代码说明（详见demo代码））
+### 2.1.7 自定义广告接入
+（自定义广告嵌入代码说明（详见demo代码））
 #### 注意：自定义广告需要单独调用 广告曝光 和 广告点击 事件
-#### 2.1.7.1 代码直接引入示例
+第一步：代码直接引入示例
 
     public class NonStandarActivity extends BaseActivity {
     private FoxCustomerTm mOxCustomerTm;
@@ -648,18 +640,18 @@
     }
     }
     
-#### 2.1.7.2 广告曝光的时候必须调用 
+第二步：广告曝光的时候必须调用 
 
     mOxCustomerTm.adExposed();
     
-#### 2.1.7.3 广告点击的时候必须调   
+第三步：广告点击的时候必须调   
 
     mOxCustomerTm.adClicked();
 
             
 ## 2.2 关于返回奖励信息 所有广告类型中的回调 onAdReward(String data)（激励类型广告使用，非激励类型广告不需要）
 
-### 2.2.1 返回data：
+
     {
 	    "finishType" : 1,
 	    "orderId" : "168408070629",
